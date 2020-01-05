@@ -3,7 +3,6 @@ Locates executable path of programs (asynchronous).
 ```javascript
 const fs = require('extra-fs');
 
-
 await fs.which('node');
 // Map { 'node' => 'C:\\Program Files\\nodejs\\node.exe' }
 
