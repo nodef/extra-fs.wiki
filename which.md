@@ -1,9 +1,11 @@
 Locates executable path of programs (asynchronous).
 
+* program: <string> | <RegExp>
 ```javascript
 const fs = require('extra-fs');
 
-
+fs.which(program, [options], [callback]);
+// program: program name to look for
 /**
  * Locates executable path of programs (asynchronous).
  * @param {string|RegExp|function} prog program name to look for
@@ -11,5 +13,4 @@ const fs = require('extra-fs');
  * @param {function?} fn callback (err, ans)
  * @returns {Promise<Map>} map of {program -> executable path}
  */
-fs.which(program, [options], [callback]);
 ```
