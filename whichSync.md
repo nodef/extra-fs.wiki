@@ -2,8 +2,6 @@ Locates executable path of programs (synchronous).
 
 ```javascript
 const fs = require('extra-fs');
-fs.whichSync(program, [options])
-
 
 fs.whichSync('node');
 // Map { 'node' => 'C:\\Program Files\\nodejs\\node.exe' }
@@ -44,7 +42,6 @@ opt.platform = os.platform();                  // current platform
 // callback: callback function
 callback = (err, ans) => console.log(ans); // callback mode
 
-// return -> Promise<Map> {program => executable path}
+// return -> Map {program => executable path}
 Map { 'node' => 'C:\\Program Files\\nodejs\\node.exe' }
-// Promise is always returned whether or not callback is provided.
 ```
