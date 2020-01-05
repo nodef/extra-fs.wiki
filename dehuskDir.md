@@ -10,6 +10,8 @@ const fs = require('extra-fs');
 //     - README.md
 
 await fs.dehuskDir('/home/user/app');
+'/home/user/app/app-master'
+
 // AFTER:
 // /home/user/app
 //   - package.json
@@ -23,12 +25,12 @@ await fs.dehuskDir('/home/user/app');
 ```javascript
 fs.dehuskDir(directory, [depth=-1]);
 
-// program: program name to look for
+// directory: outermost directory
 directory = '/home/user/app'; // string
 
 // depth: maximum number of extra directories to remove
 depth = -1; // number (-1 indicates unlimited)
 
 // return -> Promise<string> seed directory
-'/home/user/app'
+'/home/user/app/app-master'
 ```
