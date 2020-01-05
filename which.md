@@ -1,6 +1,9 @@
 Locates executable path of programs (asynchronous).
 
-* program: <string> | <RegExp>
+> fs.which(program, [options], [callback])
+> * program: string | RegExp | function
+>   program name to look for
+> * options: {cwd }
 ```javascript
 const fs = require('extra-fs');
 
