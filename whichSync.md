@@ -1,7 +1,8 @@
-Locates executable path of programs (asynchronous).
+Locates executable path of programs (synchronous).
 
 ```javascript
 const fs = require('extra-fs');
+fs.whichSync(program, [options])
 
 
 fs.whichSync('node');
@@ -13,7 +14,7 @@ fs.whichSync(/node/);
 //   'nodevars' => 'C:\\Program Files\\nodejs\\nodevars.bat'
 // }
 
-await fs.which(name => name.startsWith('node'), {
+fs.whichSync(name => name.startsWith('node'), {
   cwd: process.cwd()
 });
 // Map {
@@ -27,7 +28,7 @@ await fs.which(name => name.startsWith('node'), {
 ## reference
 
 ```javascript
-fs.which(program, [options], [callback]);
+fs.whichSync(program, [options]);
 
 // program: program name to look for
 program = 'node';                // string
