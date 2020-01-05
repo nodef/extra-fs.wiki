@@ -1,13 +1,27 @@
 Locates executable path of programs (asynchronous).
 
-> fs.which(program, [options], [callback])
-> * program: string | RegExp | function
->   program name to look for
-> * options: {cwd }
 ```javascript
 const fs = require('extra-fs');
 
-fs.which(program, [options], [callback]);
+await fs.which('node');
+// Map { 'node' => 'C:\\Program Files\\nodejs\\node.exe' }
+
+fs.whichSync(/node/);
+// Map {
+//   'node' => 'C:\\Program Files\\nodejs\\node.exe',
+//   'nodevars' => 'C:\\Program Files\\nodejs\\nodevars.bat'
+// }
+
+fs.whichSync(name => name.startsWith('node'), {
+  cwd: process.cwd(),
+  paths: process.env['PATH'].split(';'),
+  platform: 'win32'
+});
+// Map {
+//   'node' => 'C:\\Program Files\\nodejs\\node.exe',
+//   'nodevars' => 'C:\\Program Files\\nodejs\\nodevars.bat'
+// }
+
 // program: program name to look for
 /**
  * Locates executable path of programs (asynchronous).
