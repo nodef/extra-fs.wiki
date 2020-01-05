@@ -4,18 +4,18 @@ Locates executable path of programs (asynchronous).
 const fs = require('extra-fs');
 
 
-fs.whichSync('node');
+fs.which('node');
 // Map { 'node' => 'C:\\Program Files\\nodejs\\node.exe' }
 
-fs.whichSync(/node/);
+await fs.which(/node/);
 // Map {
 //   'node' => 'C:\\Program Files\\nodejs\\node.exe',
 //   'nodevars' => 'C:\\Program Files\\nodejs\\nodevars.bat'
 // }
 
-await fs.which(name => name.startsWith('node'), {
+fs.which(name => name.startsWith('node'), {
   cwd: process.cwd()
-});
+}, (err, ans) => console.log(ans));
 // Map {
 //   'node' => 'C:\\Program Files\\nodejs\\node.exe',
 //   'nodevars' => 'C:\\Program Files\\nodejs\\nodevars.bat'
