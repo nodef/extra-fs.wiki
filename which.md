@@ -43,7 +43,7 @@ opt.platform = os.platform();                  // current platform
 // callback: callback function
 callback = (err, ans) => console.log(ans); // callback mode
 
-// return -> Promise<Map> {program -> executable path}
+// return -> Promise<Map> {program => executable path}
 Map { 'node' => 'C:\\Program Files\\nodejs\\node.exe' }
 // Promise is always returned whether or not callback is provided.
 ```
