@@ -11,6 +11,7 @@ const fs = require('extra-fs');
 
 fs.dehuskDirSync('/home/user/app');
 '/home/user/app/app-master'
+
 // AFTER:
 // /home/user/app
 //   - package.json
