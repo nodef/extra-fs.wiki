@@ -23,13 +23,16 @@ await fs.dehuskDir('/home/user/app');
 ## reference
 
 ```javascript
-fs.dehuskDir(directory, [depth=-1]);
+fs.dehuskDir(directory, [depth=-1], [callback]);
 
 // directory: outermost directory
 directory = '/home/user/app'; // string
 
 // depth: maximum number of extra directories to remove
 depth = -1; // number (-1 indicates unlimited)
+
+// callback: callback function (error, seed_directory)
+callback = (err, seed) => console.log(seed);
 
 // return -> Promise<string> seed directory
 '/home/user/app/app-master'
